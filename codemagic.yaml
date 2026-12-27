@@ -1,0 +1,21 @@
+
+workflows:
+  ios-neon-bay:
+    name: Neon Bay iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      ios_signing:
+        distribution_type: development
+        bundle_identifier: com.example.neonbay
+      vars:
+        XCODE_PROJECT: NeonBay.xcodeproj
+        XCODE_SCHEME: NeonBay
+      xcode: latest
+    scripts:
+      - name: Apply code signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
